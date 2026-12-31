@@ -22,11 +22,11 @@ export async function POST(request: Request): Promise<Response> {
   try {
     body = await request.json();
   } catch {
-    return errorResponse("La solicitud no contiene un JSON válido.", 400);
+    return errorResponse("The request body must be valid JSON.", 400);
   }
 
   if (typeof body !== "object" || body === null) {
-    return errorResponse("La solicitud no es válida.", 400);
+    return errorResponse("Invalid request.", 400);
   }
 
   const input = body as Record<string, unknown>;
@@ -41,13 +41,13 @@ export async function POST(request: Request): Promise<Response> {
     problem.length > 2000
   ) {
     return errorResponse(
-      "El problema debe tener entre 1 y 2000 caracteres.",
+      "The problem must be between 1 and 2000 characters.",
       400,
     );
   }
 
   if (topic !== undefined && typeof topic !== "string") {
-    return errorResponse("El tema debe ser texto.", 400);
+    return errorResponse("The topic must be text.", 400);
   }
 
   if (
@@ -57,13 +57,13 @@ export async function POST(request: Request): Promise<Response> {
     !messages.every(isTutorMessage)
   ) {
     return errorResponse(
-      "El historial debe contener entre 1 y 20 mensajes válidos.",
+      "History must contain between 1 and 20 valid messages.",
       400,
     );
   }
 
   if (typeof hintLevel !== "number" || !Number.isInteger(hintLevel)) {
-    return errorResponse("El nivel de pista debe ser un número entero.", 400);
+    return errorResponse("Hint level must be an integer.", 400);
   }
 
   const apiKey = process.env.LLM_API_KEY;
@@ -71,7 +71,7 @@ export async function POST(request: Request): Promise<Response> {
   const model = process.env.LLM_MODEL;
 
   if (!apiKey || !baseUrl || !model) {
-    return errorResponse("Configuración del tutor incompleta", 500);
+    return errorResponse("Tutor configuration incomplete", 500);
   }
 
   const tutorRequest: TutorRequest = {
@@ -110,7 +110,7 @@ export async function POST(request: Request): Promise<Response> {
 
     if (!response.ok) {
       return errorResponse(
-        "No se pudo obtener una respuesta del tutor. Inténtalo de nuevo.",
+        "Could not get a tutor response. Please try again.",
         502,
       );
     }
@@ -123,7 +123,7 @@ export async function POST(request: Request): Promise<Response> {
       !Array.isArray(result.choices)
     ) {
       return errorResponse(
-        "El tutor devolvió una respuesta inesperada. Inténtalo de nuevo.",
+        "The tutor returned an unexpected response. Please try again.",
         502,
       );
     }
@@ -140,7 +140,7 @@ export async function POST(request: Request): Promise<Response> {
       firstChoice.message.content.trim().length === 0
     ) {
       return errorResponse(
-        "El tutor devolvió una respuesta inesperada. Inténtalo de nuevo.",
+        "The tutor returned an unexpected response. Please try again.",
         502,
       );
     }
@@ -148,7 +148,7 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json({ reply: firstChoice.message.content.trim() });
   } catch {
     return errorResponse(
-      "No se pudo conectar con el tutor. Inténtalo de nuevo.",
+      "Could not connect to the tutor. Please try again.",
       502,
     );
   }

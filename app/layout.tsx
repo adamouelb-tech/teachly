@@ -17,9 +17,9 @@ const patrickHand = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Teachly — Tutor socrático",
+  title: "Teachly — Socratic Tutor",
   description:
-    "Aprende paso a paso con preguntas guía y pistas progresivas de Teachly.",
+    "Learn step by step with guiding questions and progressive hints from Teachly.",
 };
 
 export default function RootLayout({
@@ -28,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${inter.variable} ${patrickHand.variable}`}>
+    <html lang="en" className={`${inter.variable} ${patrickHand.variable}`}>
       <body>{children}</body>
     </html>
   );

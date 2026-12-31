@@ -139,8 +139,8 @@ function Icon({
 
 function formatDate(value: string): string {
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Sesión guardada";
-  return new Intl.DateTimeFormat("es", {
+  if (Number.isNaN(date.getTime())) return "Saved session";
+  return new Intl.DateTimeFormat("en", {
     day: "numeric",
     month: "short",
   }).format(date);
@@ -191,7 +191,7 @@ export default function Home() {
           }
         }
       } catch {
-        setStorageError("No se pudieron recuperar las sesiones guardadas.");
+        setStorageError("Saved sessions could not be loaded.");
       } finally {
         setIsHydrated(true);
       }
@@ -210,7 +210,7 @@ export default function Home() {
       window.setTimeout(
         () =>
           setStorageError(
-            "No se pudieron guardar los cambios en este navegador.",
+            "Changes could not be saved in this browser.",
           ),
         0,
       );
@@ -290,7 +290,7 @@ export default function Home() {
           "error" in result &&
           typeof result.error === "string"
             ? result.error
-            : "No se pudo obtener una respuesta del tutor.";
+            : "Could not get a tutor response.";
         throw new Error(errorMessage);
       }
 
@@ -310,7 +310,7 @@ export default function Home() {
         [session.id]:
           error instanceof Error
             ? error.message
-            : "No se pudo conectar con el tutor.",
+            : "Could not connect to the tutor.",
       }));
     } finally {
       setLoadingSessionIds((current) =>
@@ -334,7 +334,7 @@ export default function Home() {
       messages: [
         {
           role: "user",
-          content: "Quiero empezar a resolverlo paso a paso.",
+          content: "I'd like to work through this step by step.",
         },
       ],
       createdAt: new Date().toISOString(),
@@ -390,7 +390,7 @@ export default function Home() {
     const session = sessions.find((item) => item.id === sessionId);
     if (!session) return;
     const confirmed = window.confirm(
-      `¿Quieres borrar la sesión «${session.title}»? Esta acción no se puede deshacer.`,
+      `Delete the "${session.title}" session? This action cannot be undone.`,
     );
     if (!confirmed) return;
 
@@ -438,7 +438,7 @@ export default function Home() {
         <button
           className="drawer-backdrop"
           type="button"
-          aria-label="Cerrar el menú de sesiones"
+          aria-label="Close the sessions menu"
           onClick={() => setDrawerOpen(false)}
         />
       )}
@@ -477,14 +477,14 @@ export default function Home() {
           </div>
           <div>
             <p className="brand-name">Teachly</p>
-            <p className="brand-caption">Tutor socrático</p>
+            <p className="brand-caption">Socratic tutor</p>
           </div>
           {drawerOpen && (
             <button
               autoFocus
               className="icon-button drawer-close"
               type="button"
-              aria-label="Cerrar menú"
+              aria-label="Close menu"
               onClick={() => setDrawerOpen(false)}
             >
               <Icon name="close" />
@@ -498,16 +498,16 @@ export default function Home() {
           onClick={startNewSession}
         >
           <Icon name="plus" size={19} />
-          <span>Nueva sesión</span>
+          <span>New session</span>
         </button>
 
         <div className="session-list-heading">
-          <span>Mi cuaderno</span>
+          <span>My notebook</span>
           <span className="session-count">{sessions.length}</span>
         </div>
         <nav className="session-list" aria-label="Sesiones guardadas">
           {sessions.length === 0 ? (
-            <p className="session-empty">Tus sesiones aparecerán aquí.</p>
+            <p className="session-empty">Your sessions will appear here.</p>
           ) : (
             sessions.map((session) => (
               <div
@@ -530,7 +530,7 @@ export default function Home() {
                 <button
                   className="session-delete"
                   type="button"
-                  aria-label={`Borrar sesión ${session.title}`}
+                  aria-label={`Delete session ${session.title}`}
                   onClick={() => deleteSession(session.id)}
                 >
                   <Icon name="trash" size={17} />
@@ -541,7 +541,7 @@ export default function Home() {
         </nav>
         <div className="sidebar-note">
           <Icon name="clip" size={18} />
-          <p>Aprender es atreverse a pensar.</p>
+          <p>Learning begins with the courage to think.</p>
         </div>
       </aside>
 
@@ -550,7 +550,7 @@ export default function Home() {
           <button
             className="icon-button mobile-menu-button"
             type="button"
-            aria-label="Abrir sesiones"
+            aria-label="Open sessions"
             ref={mobileMenuRef}
             onClick={openDrawer}
           >
@@ -562,29 +562,29 @@ export default function Home() {
 
         {activeSession ? (
           <div className="tutor-view">
-            <section className="chalkboard" aria-label="Tema de la sesión">
+            <section className="chalkboard" aria-label="Session topic">
               <div className="chalkboard-topline">
                 <span className="chalkboard-label">
                   <Icon name="board" size={18} />
-                  Pizarra de hoy
+                  Today&apos;s board
                 </span>
                 <span className="progress-seal">
-                  Progreso <strong>{activeSession.hintLevel}/3</strong>
+                  Progress <strong>{activeSession.hintLevel}/3</strong>
                 </span>
               </div>
-              <h1>{activeSession.topic || "Nuestra sesión"}</h1>
+              <h1>{activeSession.topic || "Our study session"}</h1>
               <p className="chalkboard-problem">{activeSession.problem}</p>
               <div className="chalk-underline" aria-hidden="true" />
             </section>
 
             <div className="chat-heading">
               <div>
-                <p className="eyebrow">Rincón de aprendizaje</p>
-                <h2>Piensa en voz alta</h2>
+                <p className="eyebrow">Learning corner</p>
+                <h2>Think it through</h2>
               </div>
               <div
                 className="hint-markers"
-                aria-label={`Nivel de pista ${activeSession.hintLevel} de 3`}
+                aria-label={`Hint level ${activeSession.hintLevel} of 3`}
               >
                 {[1, 2, 3].map((level) => (
                   <span
@@ -600,13 +600,13 @@ export default function Home() {
             <div
               className="chat-log"
               role="log"
-              aria-label="Conversación con el tutor"
+              aria-label="Conversation with your tutor"
               aria-live="polite"
               aria-relevant="additions text"
             >
               {activeSession.messages.length === 0 && (
                 <p className="chat-empty">
-                  Escribe lo que piensas y lo resolveremos paso a paso.
+                  Share your thinking and work through it one step at a time.
                 </p>
               )}
               {activeSession.messages.map((message, index) => (
@@ -617,14 +617,14 @@ export default function Home() {
                   key={`${activeSession.id}-${index}`}
                 >
                   <span className="message-author">
-                    {message.role === "user" ? "Mi intento" : "Tu tutor"}
+                    {message.role === "user" ? "My attempt" : "Your tutor"}
                   </span>
                   <p>{message.content}</p>
                 </article>
               ))}
               {isLoading && (
                 <div className="thinking" aria-live="polite">
-                  <span>El tutor está pensando</span>
+                  <span>Your tutor is thinking</span>
                   <span className="thinking-dots" aria-hidden="true">
                     <i />
                     <i />
@@ -644,7 +644,7 @@ export default function Home() {
                   disabled={isLoading}
                   onClick={retryRequest}
                 >
-                  Reintentar
+                  Try again
                 </button>
               </div>
             )}
@@ -652,13 +652,13 @@ export default function Home() {
             <div className="composer-wrap">
               <form className="composer" onSubmit={sendMessage}>
                 <label className="sr-only" htmlFor="student-message">
-                  Tu respuesta
+                  Your response
                 </label>
                 <textarea
                   id="student-message"
                   value={messageInput}
                   onChange={(event) => setMessageInput(event.target.value)}
-                  placeholder="¿Qué has pensado hasta ahora?"
+                  placeholder="What have you tried so far?"
                   rows={2}
                   disabled={isLoading}
                 />
@@ -672,8 +672,8 @@ export default function Home() {
                     <Icon name="pencil" size={18} />
                     <span>
                       {activeSession.hintLevel >= 3
-                        ? "Pista máxima"
-                        : "Pedir pista"}
+                        ? "Max hints reached"
+                        : "Ask for a hint"}
                     </span>
                   </button>
                   <button
@@ -681,13 +681,13 @@ export default function Home() {
                     type="submit"
                     disabled={isLoading || !messageInput.trim()}
                   >
-                    <span>Enviar</span>
+                    <span>Send</span>
                     <Icon name="arrow" size={18} />
                   </button>
                 </div>
               </form>
               <p className="composer-caption">
-                Cada gran idea empieza con una buena pregunta.
+                Every great idea starts with a good question.
               </p>
             </div>
           </div>
@@ -697,27 +697,27 @@ export default function Home() {
               <div className="paper-clip" aria-hidden="true">
                 <Icon name="clip" size={25} />
               </div>
-              <p className="eyebrow">Tu espacio para aprender</p>
+              <p className="eyebrow">Your space to learn</p>
               <h1>Teachly</h1>
-              <p className="intro-subtitle">Tutor socrático</p>
+              <p className="intro-subtitle">Socratic tutor</p>
               <div className="intro-rule" aria-hidden="true" />
               <form className="session-form" onSubmit={beginSession}>
-                <h2>Nueva sesión</h2>
-                <label htmlFor="topic">Tema o asignatura</label>
+                <h2>New session</h2>
+                <label htmlFor="topic">Topic or subject</label>
                 <input
                   id="topic"
                   type="text"
                   value={topicInput}
                   onChange={(event) => setTopicInput(event.target.value)}
-                  placeholder="Por ejemplo: Álgebra"
+                  placeholder="For example: Algebra"
                   maxLength={120}
                 />
-                <label htmlFor="problem">Problema o pregunta</label>
+                <label htmlFor="problem">Problem or question</label>
                 <textarea
                   id="problem"
                   value={problemInput}
                   onChange={(event) => setProblemInput(event.target.value)}
-                  placeholder="¿Qué te gustaría entender? Cuéntame el problema..."
+                  placeholder="What would you like to understand? Describe the problem..."
                   rows={5}
                   maxLength={2000}
                   required
@@ -729,7 +729,7 @@ export default function Home() {
                     type="submit"
                     disabled={!problemInput.trim()}
                   >
-                    <span>Empezar</span>
+                    <span>Get started</span>
                     <Icon name="arrow" size={18} />
                   </button>
                 </div>
@@ -741,7 +741,7 @@ export default function Home() {
               </div>
             </div>
             <p className="privacy-note">
-              Tus sesiones se guardan solo en este navegador.
+              Your sessions are stored only in this browser.
             </p>
           </div>
         )}

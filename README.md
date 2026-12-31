@@ -1,34 +1,34 @@
 # Teachly
 
-Teachly es una app web de tutoría socrática. Acompaña al estudiante con preguntas guía y pistas progresivas, sin entregar la solución final.
+Teachly is a Socratic tutoring app that helps students reason through problems with guiding questions and progressive hints instead of giving away the final answer.
 
-## Requisitos
+## Requirements
 
-- Node.js 20.9 o superior
-- Una API compatible con OpenAI Chat Completions
+- Node.js 20.9 or later
+- An OpenAI-compatible Chat Completions API
 
-## Configuración
+## Configuration
 
-Copia `.env.example` a `.env.local` y configura estas variables, solo disponibles en el servidor:
+Copy `.env.example` to `.env.local` and set these server-only variables:
 
 ```env
-LLM_API_KEY=tu-clave
+LLM_API_KEY=your-api-key
 LLM_BASE_URL=https://api.openai.com/v1
-LLM_MODEL=nombre-del-modelo
+LLM_MODEL=your-model-name
 ```
 
-La clave no debe llevar el prefijo `NEXT_PUBLIC_`.
+Never prefix the API key with `NEXT_PUBLIC_`.
 
-## Desarrollo
+## Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000). Las sesiones se guardan en el almacenamiento local del navegador.
+Open [http://localhost:3000](http://localhost:3000). Sessions are stored in your browser's local storage.
 
-## Comprobaciones
+## Checks
 
 ```bash
 npm run lint
