@@ -86,51 +86,51 @@ function Icon({
   switch (name) {
     case "pencil":
       return (
-        <svg {...shared}>
+        <svg {...shared} aria-hidden="true">
           <path d="m14.5 6.5 3 3M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" />
           <path d="M4 20h16" />
         </svg>
       );
     case "board":
       return (
-        <svg {...shared}>
+        <svg {...shared} aria-hidden="true">
           <rect x="3" y="4" width="18" height="13" rx="1.5" />
           <path d="M8 21l2-4m6 4-2-4M8 8h8M8 12h5" />
         </svg>
       );
     case "clip":
       return (
-        <svg {...shared}>
+        <svg {...shared} aria-hidden="true">
           <path d="M8 7V5a4 4 0 0 1 8 0v12a3 3 0 0 1-6 0V7a2 2 0 0 1 4 0v9" />
         </svg>
       );
     case "plus":
       return (
-        <svg {...shared}>
+        <svg {...shared} aria-hidden="true">
           <path d="M12 5v14M5 12h14" />
         </svg>
       );
     case "menu":
       return (
-        <svg {...shared}>
+        <svg {...shared} aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       );
     case "trash":
       return (
-        <svg {...shared}>
+        <svg {...shared} aria-hidden="true">
           <path d="M4 7h16M10 11v6m4-6v6M5 7l1 13h12l1-13M9 7V4h6v3" />
         </svg>
       );
     case "close":
       return (
-        <svg {...shared}>
+        <svg {...shared} aria-hidden="true">
           <path d="m6 6 12 12M18 6 6 18" />
         </svg>
       );
     case "arrow":
       return (
-        <svg {...shared}>
+        <svg {...shared} aria-hidden="true">
           <path d="M5 12h14m-6-6 6 6-6 6" />
         </svg>
       );
@@ -162,6 +162,7 @@ export default function Home() {
   );
   const [storageError, setStorageError] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
   const sidebarRef = useRef<HTMLElement>(null);
   const mobileMenuRef = useRef<HTMLButtonElement>(null);
@@ -200,6 +201,14 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 760px)");
+    const updateViewport = () => setIsMobileViewport(mediaQuery.matches);
+    updateViewport();
+    mediaQuery.addEventListener("change", updateViewport);
+    return () => mediaQuery.removeEventListener("change", updateViewport);
+  }, []);
+
+  useEffect(() => {
     if (!isHydrated) return;
     try {
       window.localStorage.setItem(
@@ -218,7 +227,10 @@ export default function Home() {
   }, [sessions, activeSessionId, isHydrated]);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    chatEndRef.current?.scrollIntoView({ behavior, block: "end" });
   }, [activeSessionId, sessions, loadingSessionIds]);
 
   useLayoutEffect(() => {
@@ -447,6 +459,8 @@ export default function Home() {
         role={drawerOpen ? "dialog" : "complementary"}
         aria-label="Sesiones de Teachly"
         aria-modal={drawerOpen ? true : undefined}
+        aria-hidden={isMobileViewport && !drawerOpen ? true : undefined}
+        inert={isMobileViewport && !drawerOpen}
         ref={sidebarRef}
         onKeyDown={(event) => {
           if (!drawerOpen) return;
@@ -579,11 +593,11 @@ export default function Home() {
 
             <div className="chat-heading">
               <div>
-                <p className="eyebrow">Learning corner</p>
                 <h2>Think it through</h2>
               </div>
               <div
                 className="hint-markers"
+                role="img"
                 aria-label={`Hint level ${activeSession.hintLevel} of 3`}
               >
                 {[1, 2, 3].map((level) => (
@@ -697,7 +711,6 @@ export default function Home() {
               <div className="paper-clip" aria-hidden="true">
                 <Icon name="clip" size={25} />
               </div>
-              <p className="eyebrow">Your space to learn</p>
               <h1>Teachly</h1>
               <p className="intro-subtitle">Socratic tutor</p>
               <div className="intro-rule" aria-hidden="true" />
