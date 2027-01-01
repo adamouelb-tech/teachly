@@ -81,6 +81,16 @@ export async function POST(request: Request): Promise<Response> {
     hintLevel: Math.max(0, Math.min(3, hintLevel)),
   };
 
+  // Gemini-compatible endpoints reject histories that end with an assistant turn
+  // (as happens when the UI requests a hint without adding a user message).
+  const history = tutorRequest.messages.slice();
+  if (history[history.length - 1]?.role === "assistant") {
+    history.push({
+      role: "user",
+      content: "I need a hint for the next step.",
+    });
+  }
+
   try {
     const response = await fetch(`${baseUrl}/chat/completions`, {
       method: "POST",
@@ -102,7 +112,7 @@ export async function POST(request: Request): Promise<Response> {
               tutorRequest.problem,
             ),
           },
-          ...tutorRequest.messages,
+          ...history,
         ],
       }),
       signal: AbortSignal.timeout(30_000),
